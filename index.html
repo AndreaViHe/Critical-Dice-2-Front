@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Dice API Tester</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Critical Dice API Tester</h1>
+        <p>Frontend simple para probar la API de Critical Dice v1.0</p>
+    </header>
+
+    <main>
+        <section id="auth">
+            <h2>Autenticación</h2>
+            <div class="endpoint">
+                <h3>Login (Obtener Token)</h3>
+                <form id="loginForm">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" value="admin@example.com" required>
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" value="password" required>
+                    <label for="loginDevice">Device Name:</label>
+                    <input type="text" id="loginDevice" value="Postman" required>
+                    <button type="submit">Login</button>
+                </form>
+                <div id="loginResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>Logout (Revocar Token)</h3>
+                <form id="logoutForm">
+                    <button type="submit">Logout</button>
+                </form>
+                <div id="logoutResponse" class="response"></div>
+            </div>
+        </section>
+
+        <section id="characters">
+            <h2>Characters CRUD</h2>
+            <div class="endpoint">
+                <h3>1. List All Characters</h3>
+                <form id="listCharactersForm">
+                    <button type="submit">Listar Characters</button>
+                </form>
+                <div id="listCharactersResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>2. Create Character</h3>
+                <form id="createCharacterForm">
+                    <label for="createSystem">System:</label>
+                    <select id="createSystem" required>
+                        <option value="dnd">D&D</option>
+                        <option value="pathfinder">Pathfinder</option>
+                    </select>
+                    <label for="createPlayerName">Player Name:</label>
+                    <input type="text" id="createPlayerName" value="Test Player" required>
+                    <label for="createCharacterName">Character Name:</label>
+                    <input type="text" id="createCharacterName" value="Test Character" required>
+                    <label for="createRace">Race:</label>
+                    <input type="text" id="createRace" value="Human" required>
+                    <label for="createClass">Class:</label>
+                    <input type="text" id="createClass" value="Fighter" required>
+                    <label for="createBackground">Background:</label>
+                    <input type="text" id="createBackground" value="Soldier" required>
+                    <label for="createStrength">Strength:</label>
+                    <input type="number" id="createStrength" value="15" min="1" max="20" required>
+                    <label for="createDexterity">Dexterity:</label>
+                    <input type="number" id="createDexterity" value="12" min="1" max="20" required>
+                    <label for="createConstitution">Constitution:</label>
+                    <input type="number" id="createConstitution" value="14" min="1" max="20" required>
+                    <label for="createIntelligence">Intelligence:</label>
+                    <input type="number" id="createIntelligence" value="10" min="1" max="20" required>
+                    <label for="createWisdom">Wisdom:</label>
+                    <input type="number" id="createWisdom" value="13" min="1" max="20" required>
+                    <label for="createCharisma">Charisma:</label>
+                    <input type="number" id="createCharisma" value="11" min="1" max="20" required>
+                    <label for="createModifiers">Applied Modifiers:</label>
+                    <input type="text" id="createModifiers" value="None">
+                    <button type="submit">Crear Character</button>
+                </form>
+                <div id="createCharacterResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>3. Get Single Character</h3>
+                <form id="getCharacterForm">
+                    <label for="getCharacterId">Character ID:</label>
+                    <input type="number" id="getCharacterId" value="1" required>
+                    <button type="submit">Obtener Character</button>
+                </form>
+                <div id="getCharacterResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>4. Update Character</h3>
+                <form id="updateCharacterForm">
+                    <label for="updateCharacterId">Character ID:</label>
+                    <input type="number" id="updateCharacterId" value="1" required>
+                    <label for="updateCharacterName">Character Name:</label>
+                    <input type="text" id="updateCharacterName" value="Updated Character">
+                    <label for="updateStrength">Strength:</label>
+                    <input type="number" id="updateStrength" value="18" min="1" max="20">
+                    <button type="submit">Actualizar Character</button>
+                </form>
+                <div id="updateCharacterResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>5. Delete Character</h3>
+                <form id="deleteCharacterForm">
+                    <label for="deleteCharacterId">Character ID:</label>
+                    <input type="number" id="deleteCharacterId" value="1" required>
+                    <button type="submit">Eliminar Character</button>
+                </form>
+                <div id="deleteCharacterResponse" class="response"></div>
+            </div>
+        </section>
+
+        <section id="users">
+            <h2>Users CRUD</h2>
+            <div class="endpoint">
+                <h3>1. List All Users</h3>
+                <form id="listUsersForm">
+                    <button type="submit">Listar Users</button>
+                </form>
+                <div id="listUsersResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>2. Create User</h3>
+                <form id="createUserForm">
+                    <label for="createUserName">Name:</label>
+                    <input type="text" id="createUserName" value="New User" required>
+                    <label for="createUserEmail">Email:</label>
+                    <input type="email" id="createUserEmail" value="new.user@example.com" required>
+                    <label for="createUserPassword">Password:</label>
+                    <input type="password" id="createUserPassword" value="password123" required>
+                    <label for="createUserIsAdmin">Is Admin:</label>
+                    <input type="checkbox" id="createUserIsAdmin">
+                    <button type="submit">Crear User</button>
+                </form>
+                <div id="createUserResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>3. Get Single User</h3>
+                <form id="getUserForm">
+                    <label for="getUserId">User ID:</label>
+                    <input type="number" id="getUserId" value="1" required>
+                    <button type="submit">Obtener User</button>
+                </form>
+                <div id="getUserResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>4. Update User</h3>
+                <form id="updateUserForm">
+                    <label for="updateUserId">User ID:</label>
+                    <input type="number" id="updateUserId" value="1" required>
+                    <label for="updateUserName">Name:</label>
+                    <input type="text" id="updateUserName" value="Updated User">
+                    <button type="submit">Actualizar User</button>
+                </form>
+                <div id="updateUserResponse" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>5. Delete User</h3>
+                <form id="deleteUserForm">
+                    <label for="deleteUserId">User ID:</label>
+                    <input type="number" id="deleteUserId" value="1" required>
+                    <button type="submit">Eliminar User</button>
+                </form>
+                <div id="deleteUserResponse" class="response"></div>
+            </div>
+        </section>
+
+        <section id="errors">
+            <h2>Casos de Error</h2>
+            <div class="endpoint">
+                <h3>E1. Missing Required Fields</h3>
+                <form id="error1Form">
+                    <label for="error1PlayerName">Player Name:</label>
+                    <input type="text" id="error1PlayerName" value="Test">
+                    <button type="submit">Probar Error</button>
+                </form>
+                <div id="error1Response" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>E2. Invalid Attributes Range</h3>
+                <form id="error2Form">
+                    <label for="error2System">System:</label>
+                    <select id="error2System" required>
+                        <option value="dnd">D&D</option>
+                    </select>
+                    <label for="error2PlayerName">Player Name:</label>
+                    <input type="text" id="error2PlayerName" value="Test Player" required>
+                    <label for="error2CharacterName">Character Name:</label>
+                    <input type="text" id="error2CharacterName" value="Test" required>
+                    <label for="error2Race">Race:</label>
+                    <input type="text" id="error2Race" value="Human" required>
+                    <label for="error2Class">Class:</label>
+                    <input type="text" id="error2Class" value="Fighter" required>
+                    <label for="error2Background">Background:</label>
+                    <input type="text" id="error2Background" value="Soldier" required>
+                    <label for="error2Strength">Strength:</label>
+                    <input type="number" id="error2Strength" value="25" required>
+                    <label for="error2Dexterity">Dexterity:</label>
+                    <input type="number" id="error2Dexterity" value="12" required>
+                    <label for="error2Constitution">Constitution:</label>
+                    <input type="number" id="error2Constitution" value="14" required>
+                    <label for="error2Intelligence">Intelligence:</label>
+                    <input type="number" id="error2Intelligence" value="10" required>
+                    <label for="error2Wisdom">Wisdom:</label>
+                    <input type="number" id="error2Wisdom" value="13" required>
+                    <label for="error2Charisma">Charisma:</label>
+                    <input type="number" id="error2Charisma" value="11" required>
+                    <button type="submit">Probar Error</button>
+                </form>
+                <div id="error2Response" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>E3. Invalid System</h3>
+                <form id="error3Form">
+                    <label for="error3System">System:</label>
+                    <input type="text" id="error3System" value="invalid" required>
+                    <label for="error3PlayerName">Player Name:</label>
+                    <input type="text" id="error3PlayerName" value="Test" required>
+                    <label for="error3CharacterName">Character Name:</label>
+                    <input type="text" id="error3CharacterName" value="Test" required>
+                    <label for="error3Race">Race:</label>
+                    <input type="text" id="error3Race" value="Human" required>
+                    <label for="error3Class">Class:</label>
+                    <input type="text" id="error3Class" value="Fighter" required>
+                    <label for="error3Background">Background:</label>
+                    <input type="text" id="error3Background" value="Soldier" required>
+                    <label for="error3Strength">Strength:</label>
+                    <input type="number" id="error3Strength" value="15" required>
+                    <label for="error3Dexterity">Dexterity:</label>
+                    <input type="number" id="error3Dexterity" value="14" required>
+                    <label for="error3Constitution">Constitution:</label>
+                    <input type="number" id="error3Constitution" value="13" required>
+                    <label for="error3Intelligence">Intelligence:</label>
+                    <input type="number" id="error3Intelligence" value="12" required>
+                    <label for="error3Wisdom">Wisdom:</label>
+                    <input type="number" id="error3Wisdom" value="11" required>
+                    <label for="error3Charisma">Charisma:</label>
+                    <input type="number" id="error3Charisma" value="10" required>
+                    <button type="submit">Probar Error</button>
+                </form>
+                <div id="error3Response" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>E4. Without Authentication</h3>
+                <form id="error4Form">
+                    <button type="submit">Probar Sin Auth</button>
+                </form>
+                <div id="error4Response" class="response"></div>
+            </div>
+            <div class="endpoint">
+                <h3>E5. Non-existent Character</h3>
+                <form id="error5Form">
+                    <label for="error5CharacterId">Character ID:</label>
+                    <input type="number" id="error5CharacterId" value="99999" required>
+                    <button type="submit">Probar Error</button>
+                </form>
+                <div id="error5Response" class="response"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
